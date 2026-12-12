@@ -1,0 +1,23 @@
+[0.046s] Invoking command in '/home/mxr/ur5e_grasp_ws/build/robotiq_tactile_sdk_vendor': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mxr/ur5e_grasp_ws/install/ur_description:/home/mxr/ros2_ws/install/slider_action_py:/home/mxr/ros2_ws/install/ros2_learning:/home/mxr/ros2_ws/install/py_srvcli:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mxr/ur5e_grasp_ws/src/ros/robotiq_tactile_sdk_vendor -DCMAKE_INSTALL_PREFIX=/home/mxr/ur5e_grasp_ws/install/robotiq_tactile_sdk_vendor
+[0.071s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.437s] [31mCMake Error at CMakeLists.txt:5 (find_package):
+[0.437s]   By not providing "Findament_cmake_vendor_package.cmake" in
+[0.437s]   CMAKE_MODULE_PATH this project has asked CMake to find a package
+[0.437s]   configuration file provided by "ament_cmake_vendor_package", but CMake did
+[0.437s]   not find one.
+[0.438s] 
+[0.438s]   Could not find a package configuration file provided by
+[0.438s]   "ament_cmake_vendor_package" with any of the following names:
+[0.438s] 
+[0.438s]     ament_cmake_vendor_packageConfig.cmake
+[0.438s]     ament_cmake_vendor_package-config.cmake
+[0.438s] 
+[0.438s]   Add the installation prefix of "ament_cmake_vendor_package" to
+[0.438s]   CMAKE_PREFIX_PATH or set "ament_cmake_vendor_package_DIR" to a directory
+[0.438s]   containing one of the above files.  If "ament_cmake_vendor_package"
+[0.438s]   provides a separate development package or SDK, be sure it has been
+[0.442s] -- Configuring incomplete, errors occurred!
+[0.442s]   installed.
+[0.442s] 
+[0.442s] [0m
+[0.448s] Invoked command in '/home/mxr/ur5e_grasp_ws/build/robotiq_tactile_sdk_vendor' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mxr/ur5e_grasp_ws/install/ur_description:/home/mxr/ros2_ws/install/slider_action_py:/home/mxr/ros2_ws/install/ros2_learning:/home/mxr/ros2_ws/install/py_srvcli:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mxr/ur5e_grasp_ws/src/ros/robotiq_tactile_sdk_vendor -DCMAKE_INSTALL_PREFIX=/home/mxr/ur5e_grasp_ws/install/robotiq_tactile_sdk_vendor

@@ -1,0 +1,25 @@
+[0.045s] Invoking command in '/home/mxr/ur5e_grasp_ws/build/robotiq_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mxr/ur5e_grasp_ws/install/ur_description:/home/mxr/ros2_ws/install/slider_action_py:/home/mxr/ros2_ws/install/ros2_learning:/home/mxr/ros2_ws/install/py_srvcli:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mxr/ur5e_grasp_ws/build/robotiq_msgs -- -j8 -l8
+[0.207s] [  2%] Built target robotiq_msgs__rs
+[0.339s] [  2%] Built target ament_cmake_python_copy_robotiq_msgs
+[0.446s] [  5%] Built target robotiq_msgs__rosidl_generator_type_description
+[0.745s] running egg_info
+[0.769s] writing robotiq_msgs.egg-info/PKG-INFO
+[0.769s] writing dependency_links to robotiq_msgs.egg-info/dependency_links.txt
+[0.770s] writing top-level names to robotiq_msgs.egg-info/top_level.txt
+[0.825s] reading manifest file 'robotiq_msgs.egg-info/SOURCES.txt'
+[0.825s] writing manifest file 'robotiq_msgs.egg-info/SOURCES.txt'
+[0.865s] [  5%] Built target ament_cmake_python_build_robotiq_msgs_egg
+[0.909s] [  8%] Built target robotiq_msgs__cpp
+[0.970s] [ 22%] Built target robotiq_msgs__rosidl_generator_c
+[1.031s] [ 31%] Built target robotiq_msgs__rosidl_typesupport_fastrtps_c
+[1.100s] [ 40%] Built target robotiq_msgs__rosidl_typesupport_cpp
+[1.167s] [ 48%] Built target robotiq_msgs__rosidl_typesupport_introspection_cpp
+[1.241s] [ 57%] Built target robotiq_msgs__rosidl_typesupport_fastrtps_cpp
+[1.321s] [ 65%] Built target robotiq_msgs__rosidl_typesupport_c
+[1.393s] [ 74%] Built target robotiq_msgs__rosidl_typesupport_introspection_c
+[1.451s] [ 74%] Built target robotiq_msgs
+[1.496s] [ 77%] Built target robotiq_msgs__py
+[1.557s] [ 82%] Built target robotiq_msgs__rosidl_generator_py
+[1.613s] [ 88%] Built target robotiq_msgs_s__rosidl_typesupport_fastrtps_c
+[1.674s] [ 94%] Built target robotiq_msgs_s__rosidl_typesupport_c
+[1.722s] [100%] Built target robotiq_msgs_s__rosidl_typesupport_introspection_c

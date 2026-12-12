@@ -1,0 +1,23 @@
+[0.051s] Invoking command in '/home/mxr/ur5e_grasp_ws/build/robotiq_grippers_sdk_vendor': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mxr/ur5e_grasp_ws/install/ur_description:/home/mxr/ros2_ws/install/slider_action_py:/home/mxr/ros2_ws/install/ros2_learning:/home/mxr/ros2_ws/install/py_srvcli:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mxr/ur5e_grasp_ws/src/ros/grippers/robotiq_grippers_sdk_vendor -DCMAKE_INSTALL_PREFIX=/home/mxr/ur5e_grasp_ws/install/robotiq_grippers_sdk_vendor
+[0.097s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.464s] -- Configuring incomplete, errors occurred!
+[0.466s] [31mCMake Error at CMakeLists.txt:5 (find_package):
+[0.466s]   By not providing "Findament_cmake_vendor_package.cmake" in
+[0.466s]   CMAKE_MODULE_PATH this project has asked CMake to find a package
+[0.466s]   configuration file provided by "ament_cmake_vendor_package", but CMake did
+[0.466s]   not find one.
+[0.466s] 
+[0.466s]   Could not find a package configuration file provided by
+[0.466s]   "ament_cmake_vendor_package" with any of the following names:
+[0.466s] 
+[0.466s]     ament_cmake_vendor_packageConfig.cmake
+[0.466s]     ament_cmake_vendor_package-config.cmake
+[0.467s] 
+[0.467s]   Add the installation prefix of "ament_cmake_vendor_package" to
+[0.467s]   CMAKE_PREFIX_PATH or set "ament_cmake_vendor_package_DIR" to a directory
+[0.467s]   containing one of the above files.  If "ament_cmake_vendor_package"
+[0.467s]   provides a separate development package or SDK, be sure it has been
+[0.467s]   installed.
+[0.467s] 
+[0.467s] [0m
+[0.481s] Invoked command in '/home/mxr/ur5e_grasp_ws/build/robotiq_grippers_sdk_vendor' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mxr/ur5e_grasp_ws/install/ur_description:/home/mxr/ros2_ws/install/slider_action_py:/home/mxr/ros2_ws/install/ros2_learning:/home/mxr/ros2_ws/install/py_srvcli:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mxr/ur5e_grasp_ws/src/ros/grippers/robotiq_grippers_sdk_vendor -DCMAKE_INSTALL_PREFIX=/home/mxr/ur5e_grasp_ws/install/robotiq_grippers_sdk_vendor

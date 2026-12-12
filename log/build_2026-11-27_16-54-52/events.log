@@ -1,0 +1,16 @@
+[0.000000] (-) TimerEvent: {}
+[0.001995] (-) JobUnselected: {'identifier': 'robotiq_controllers'}
+[0.002084] (-) JobUnselected: {'identifier': 'robotiq_description'}
+[0.002100] (-) JobUnselected: {'identifier': 'robotiq_driver'}
+[0.002110] (-) JobUnselected: {'identifier': 'robotiq_grippers_sdk_vendor'}
+[0.002118] (-) JobUnselected: {'identifier': 'robotiq_hardware_tests'}
+[0.002125] (-) JobUnselected: {'identifier': 'robotiq_msgs'}
+[0.002132] (-) JobUnselected: {'identifier': 'robotiq_tactile_sdk_vendor'}
+[0.002138] (-) JobUnselected: {'identifier': 'robotiq_test_support'}
+[0.002145] (-) JobUnselected: {'identifier': 'robotiq_tsf'}
+[0.002152] (-) JobUnselected: {'identifier': 'ur5e_grasp_moveit_config'}
+[0.002158] (-) JobUnselected: {'identifier': 'ur_description'}
+[0.002167] (ur5e_grasp_description) JobQueued: {'identifier': 'ur5e_grasp_description', 'dependencies': OrderedDict({'robotiq_grippers_sdk_vendor': '/home/mxr/ur5e_grasp_ws/install/robotiq_grippers_sdk_vendor', 'robotiq_msgs': '/home/mxr/ur5e_grasp_ws/install/robotiq_msgs', 'robotiq_test_support': '/home/mxr/ur5e_grasp_ws/install/robotiq_test_support', 'ur_description': '/home/mxr/ur5e_grasp_ws/install/ur_description', 'robotiq_driver': '/home/mxr/ur5e_grasp_ws/install/robotiq_driver', 'robotiq_controllers': '/home/mxr/ur5e_grasp_ws/install/robotiq_controllers', 'robotiq_description': '/home/mxr/ur5e_grasp_ws/install/robotiq_description'})}
+[0.002515] (ur5e_grasp_description) JobStarted: {'identifier': 'ur5e_grasp_description'}
+[0.045585] (ur5e_grasp_description) JobEnded: {'identifier': 'ur5e_grasp_description', 'rc': 1}
+[0.056712] (-) EventReactorShutdown: {}

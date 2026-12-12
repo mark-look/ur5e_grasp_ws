@@ -1,0 +1,24 @@
+[  2%] Built target robotiq_msgs__rs
+[  2%] Built target ament_cmake_python_copy_robotiq_msgs
+[  5%] Built target robotiq_msgs__rosidl_generator_type_description
+running egg_info
+writing robotiq_msgs.egg-info/PKG-INFO
+writing dependency_links to robotiq_msgs.egg-info/dependency_links.txt
+writing top-level names to robotiq_msgs.egg-info/top_level.txt
+reading manifest file 'robotiq_msgs.egg-info/SOURCES.txt'
+writing manifest file 'robotiq_msgs.egg-info/SOURCES.txt'
+[  5%] Built target ament_cmake_python_build_robotiq_msgs_egg
+[  8%] Built target robotiq_msgs__cpp
+[ 22%] Built target robotiq_msgs__rosidl_generator_c
+[ 31%] Built target robotiq_msgs__rosidl_typesupport_fastrtps_c
+[ 40%] Built target robotiq_msgs__rosidl_typesupport_cpp
+[ 48%] Built target robotiq_msgs__rosidl_typesupport_introspection_cpp
+[ 57%] Built target robotiq_msgs__rosidl_typesupport_fastrtps_cpp
+[ 65%] Built target robotiq_msgs__rosidl_typesupport_c
+[ 74%] Built target robotiq_msgs__rosidl_typesupport_introspection_c
+[ 74%] Built target robotiq_msgs
+[ 77%] Built target robotiq_msgs__py
+[ 82%] Built target robotiq_msgs__rosidl_generator_py
+[ 88%] Built target robotiq_msgs_s__rosidl_typesupport_fastrtps_c
+[ 94%] Built target robotiq_msgs_s__rosidl_typesupport_c
+[100%] Built target robotiq_msgs_s__rosidl_typesupport_introspection_c
