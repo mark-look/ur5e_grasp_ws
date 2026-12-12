@@ -56,12 +56,13 @@ def check(name, target, tolerance=.008):
     return xyz
 
 
-def spawn(name, file, xyz):
+def spawn(name, file, xyz, *, falling=False):
     models = Path(get_package_share_directory('ur5e_grasp_description')) / 'models'
     cli('ros2', 'run', 'ros_gz_sim', 'create', '-world', 'empty',
         '-file', str(models/file), '-name', name,
         '-x', str(xyz[0]), '-y', str(xyz[1]), '-z', str(xyz[2]))
-    check(name, xyz)
+    if not falling:
+        check(name, xyz)
 
 
 class Cycle(Node):
@@ -142,12 +143,7 @@ class Cycle(Node):
         xyz = check('red_ball',START,.004)
         # DetachableJoint automatically attaches as soon as its child exists.
         # Exchange identical spheres at the measured pose only after closure.
-        out = cli('gz','service','-s','/world/empty/remove','--reqtype','gz.msgs.Entity',
-                  '--reptype','gz.msgs.Boolean','--timeout','3000',
-                  '--req','type: MODEL, name: "red_ball"')
-        if not re.search(r'data:\s*true',out):
-            raise RuntimeError('无法切换到抓取状态 '+out)
-        self.pause(.1)
+        self.remove_ball('red_ball')
         spawn('carried_ball','basket/ball.sdf',xyz)
         self.pause(.3)
         self.move('提起',ABOVE,2)
@@ -157,19 +153,63 @@ class Cycle(Node):
         self.move('放入篮内',PLACE,2)
         check('carried_ball',(.46,.16,.50))
         self.move('松开',[0.],1.3)
-        cli('gz','topic','-t','/basket/release','-m','gz.msgs.Empty','-p','unused: true')
-        self.pause(.8)
-        self.verify_landing()
+        landed_ball = self.release()
         self.move('抬起夹爪',ACROSS,2)
         self.move('机械臂归位',home,5)
         self.move('恢复初始夹爪角度',[opening],3)
-        self.verify_landing()
+        self.verify_landing(landed_ball)
         self.get_logger().info('完成：红球在篮内，机械臂和夹爪均已复位')
 
-    def verify_landing(self):
-        x,y,z = pose('carried_ball')
-        if not (abs(x-BIN[0])<.081 and abs(y-BIN[1])<.081 and abs(z-.46)<.005):
-            raise RuntimeError(f'红球未落在篮底 {(x,y,z)}')
+    def remove_ball(self, name):
+        out = cli('gz','service','-s','/world/empty/remove','--reqtype','gz.msgs.Entity',
+                  '--reptype','gz.msgs.Boolean','--timeout','3000',
+                  '--req',f'type: MODEL, name: "{name}"')
+        if not re.search(r'data:\s*true',out):
+            raise RuntimeError(f'无法移除 {name}: {out}')
+        self.pause(.1)
+
+    @staticmethod
+    def on_floor(xyz):
+        x, y, z = xyz
+        return abs(x-BIN[0]) < .081 and abs(y-BIN[1]) < .081 and abs(z-.46) < .005
+
+    def release(self):
+        name = 'carried_ball'
+        target = (BIN[0], BIN[1], .50)
+        initial = check(name, target)
+        # A successful CLI exit does not confirm detachment. Check motion.
+        for attempt in range(1, 4):
+            cli('gz', 'topic', '-t', '/basket/release', '-m', 'gz.msgs.Empty',
+                '-p', 'unused: true')
+            self.pause(.4)
+            xyz = pose(name)
+            self.get_logger().info(f'释放第 {attempt} 次，球心 {xyz}')
+            if math.dist(xyz, initial) > .002:
+                break
+        else:
+            # Only recover a stationary ball at the wrist. Never relocate a miss.
+            xyz = check(name, target)
+            if math.dist(xyz, initial) <= .002:
+                self.get_logger().warning(
+                    f'红球在释放点悬停，按实测位置 {xyz} 重建自由球，等待重力落球')
+                self.remove_ball(name)
+                name = 'red_ball'
+                spawn(name, 'basket/ball.sdf', xyz, falling=True)
+        self.verify_landing(name)
+        return name
+
+    def verify_landing(self, name):
+        previous = None
+        for _ in range(8):
+            self.pause(.2)
+            xyz = pose(name)
+            if self.on_floor(xyz):
+                if previous is not None and math.dist(previous, xyz) < .001:
+                    return
+                previous = xyz
+            else:
+                previous = None
+        raise RuntimeError(f'红球未落稳在篮底 {xyz}，停止归位')
 
 
 if __name__ == '__main__':
