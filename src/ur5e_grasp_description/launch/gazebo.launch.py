@@ -166,6 +166,10 @@ def generate_launch_description():
             DeclareLaunchArgument("adapter_parent", default_value="flange"),
             DeclareLaunchArgument("basket_demo", default_value="false"),
             SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", os.pathsep.join(resource_paths)),
+            # Set these before gz_sim.launch.py starts the server and GUI.
+            SetEnvironmentVariable("LIBGL_ALWAYS_SOFTWARE", "1"),
+            SetEnvironmentVariable("GALLIUM_DRIVER", "llvmpipe"),
+            SetEnvironmentVariable("__GLX_VENDOR_LIBRARY_NAME", "mesa"),
             gazebo,
             clock_bridge,
             robot_state_publisher,

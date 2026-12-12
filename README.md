@@ -20,7 +20,9 @@ source install/setup.bash
 ros2 launch ur5e_grasp_description basket.launch.py
 ```
 
-只需一个终端。新入口启动 Gazebo、机器人和控制器，等待关节反馈后自动生成桌子、篮子和球。不要同时启动原 grasp_workflow.launch.py、MoveIt demo 或手动生成模型。新流程直接发送关节轨迹，无需 RViz。若显卡渲染异常，可在启动前执行 `export LIBGL_ALWAYS_SOFTWARE=1`。如 Bullet Featherstone 引擎未找到，可按原项目设置 `export GZ_SIM_PHYSICS_ENGINE_PATH=/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins`。
+只需一个终端。新入口启动 Gazebo、机器人和控制器，等待关节反馈后自动生成桌子、篮子和球。不要同时启动原 grasp_workflow.launch.py、MoveIt demo 或手动生成模型。新流程直接发送关节轨迹，无需 RViz。
+
+启动文件强制 Gazebo 使用 Mesa llvmpipe 在 CPU 上渲染，无需手动设置环境变量。软件渲染可能降低帧率。Ubuntu 上如缺少 Mesa 驱动，可安装 `sudo apt install libgl1-mesa-dri libglx-mesa0`。如 Bullet Featherstone 引擎未找到，可按原项目设置 `export GZ_SIM_PHYSICS_ENGINE_PATH=/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins`。
 
 完成后 Gazebo 会保留最终场景。按 Ctrl+C 关闭，重新启动即可重放。若出现控制器超时、姿态异常、未成功抬球或未落入篮底，脚本会报错停止。请先检查 Gazebo 是否暂停、控制器是否已激活以及是否有旧实例。
 
