@@ -1,4 +1,7 @@
 import os
+from ament_index_python.packages import get_package_share_directory
+from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
+from launch.substitutions import LaunchConfiguration
 
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, RegisterEventHandler
@@ -17,32 +20,10 @@ def generate_launch_description():
     # Robotiq mesh resource path
     # ==================================================
 
-    robotiq_share_path = os.path.expanduser(
-        "~/ur5e_grasp_ws/install/robotiq_description/share"
-    )
+    resource_paths = [os.path.dirname(get_package_share_directory(pkg))
+                      for pkg in ('robotiq_description', 'ur_description')]
+    resource_paths.extend(filter(None, os.getenv('GZ_SIM_RESOURCE_PATH', '').split(os.pathsep)))
 
-    current_resource_path = os.environ.get(
-        "GZ_SIM_RESOURCE_PATH", ""
-    )
-
-    resource_paths = [
-        path for path in current_resource_path.split(os.pathsep)
-        if path
-    ]
-
-    if robotiq_share_path not in resource_paths:
-        resource_paths.append(robotiq_share_path)
-
-    os.environ["GZ_SIM_RESOURCE_PATH"] = os.pathsep.join(
-        resource_paths
-    )
-
-    print(
-        "[Gazebo] GZ_SIM_RESOURCE_PATH = "
-        + os.environ["GZ_SIM_RESOURCE_PATH"]
-    )
-
-    # ==================================================
     # Robot description
     # ==================================================
 
@@ -57,6 +38,8 @@ def generate_launch_description():
                     "ur5e_robotiq.urdf.xacro",
                 ]
             ),
+            " adapter_parent:=", LaunchConfiguration("adapter_parent"),
+            " basket_demo:=", LaunchConfiguration("basket_demo"),
         ]
     )
 
@@ -180,6 +163,9 @@ def generate_launch_description():
 
     return LaunchDescription(
         [
+            DeclareLaunchArgument("adapter_parent", default_value="flange"),
+            DeclareLaunchArgument("basket_demo", default_value="false"),
+            SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", os.pathsep.join(resource_paths)),
             gazebo,
             clock_bridge,
             robot_state_publisher,

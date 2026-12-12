@@ -1,1 +1,0 @@
-/home/mxr/ur5e_grasp_ws/build/ur5e_grasp_moveit_config/ament_cmake_core/ur5e_grasp_moveit_configConfig.cmake

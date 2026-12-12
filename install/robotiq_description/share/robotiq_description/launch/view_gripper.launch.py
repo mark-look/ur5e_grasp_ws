@@ -1,1 +1,0 @@
-/home/mxr/ur5e_grasp_ws/src/ros/grippers/robotiq_description/launch/view_gripper.launch.py

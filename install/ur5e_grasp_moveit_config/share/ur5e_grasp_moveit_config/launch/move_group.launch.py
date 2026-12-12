@@ -1,1 +1,0 @@
-/home/mxr/ur5e_grasp_ws/src/ur5e_grasp_moveit_config/launch/move_group.launch.py
