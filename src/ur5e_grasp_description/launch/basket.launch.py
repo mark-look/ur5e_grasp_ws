@@ -14,6 +14,10 @@ def generate_launch_description():
         IncludeLaunchDescription(PythonLaunchDescriptionSource(path),
                                  launch_arguments={'adapter_parent': 'tool0',
                                                    'basket_demo': 'true'}.items()),
+        Node(package='ros_gz_bridge', executable='parameter_bridge',
+             name='basket_release_bridge', output='screen',
+             arguments=['/basket/release@std_msgs/msg/Empty]gz.msgs.Empty',
+                        '/basket/status@std_msgs/msg/String[gz.msgs.StringMsg']),
         Node(package=pkg, executable='basket_cycle.py', output='screen',
              parameters=[{'use_sim_time': True}]),
     ])

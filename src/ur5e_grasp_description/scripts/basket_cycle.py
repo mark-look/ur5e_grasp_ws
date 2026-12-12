@@ -15,6 +15,7 @@ from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import JointState
+from std_msgs.msg import Empty, String
 from trajectory_msgs.msg import JointTrajectoryPoint
 
 ARM = ['shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
@@ -69,14 +70,35 @@ class Cycle(Node):
     def __init__(self):
         super().__init__('basket_cycle')
         self.state = {}
+        self.releasing = False
+        self.detached = False
+        self.release_count = 0
+        self.next_release_ns = 0
+        self.detach_pub = self.create_publisher(Empty, '/basket/release', 10)
+        self.create_subscription(String, '/basket/status', self.on_status, 10)
         self.create_subscription(JointState, '/joint_states', self.update, qos_profile_sensor_data)
         self.arm = ActionClient(self, FollowJointTrajectory,
                                 '/ur5e_arm_controller/follow_joint_trajectory')
         self.hand = ActionClient(self, FollowJointTrajectory,
                                  '/robotiq_gripper_controller/follow_joint_trajectory')
 
+    def on_status(self, msg):
+        self.detached = msg.data == 'detached'
+
     def update(self, msg):
         self.state.update(zip(msg.name, msg.position))
+        # The executor continues processing feedback while the hand action runs.
+        if not self.releasing or self.detached or self.release_count >= 3:
+            return
+        if HAND[0] not in msg.name or self.state[HAND[0]] > .20:
+            return
+        now = self.get_clock().now().nanoseconds
+        if now >= self.next_release_ns:
+            self.detach_pub.publish(Empty())
+            self.release_count += 1
+            self.next_release_ns = now + 50_000_000
+            self.get_logger().info(
+                f'开爪过程中释放红球，夹爪角度 {self.state[HAND[0]]:.3f} rad')
 
     def wait(self, condition, timeout=15):
         until = time.monotonic()+timeout
@@ -115,7 +137,8 @@ class Cycle(Node):
         if response.status != 4 or response.result.error_code != 0:
             raise RuntimeError(label+' 失败 '+response.result.error_string)
         self.wait(lambda: all(abs(self.state[n]-p)<.004 for n,p in zip(names,positions)))
-        self.pause(.25)
+        if not self.releasing:
+            self.pause(.25)
 
     def run(self):
         for client in (self.arm, self.hand):
@@ -151,9 +174,14 @@ class Cycle(Node):
         self.move('移到篮子上方',ACROSS,3)
         check('carried_ball',(.46,.16,.59))
         self.move('放入篮内',PLACE,2)
-        check('carried_ball',(.46,.16,.50))
-        self.move('松开',[0.],1.3)
-        landed_ball = self.release()
+        initial = check('carried_ball', (.46, .16, .50))
+        self.wait(lambda: self.detach_pub.get_subscription_count() > 0)
+        self.releasing = True
+        try:
+            self.move('松开', [0.], .85)
+        finally:
+            self.releasing = False
+        landed_ball = self.check_release(initial)
         self.move('抬起夹爪',ACROSS,2)
         self.move('机械臂归位',home,5)
         self.move('恢复初始夹爪角度',[opening],3)
@@ -173,25 +201,17 @@ class Cycle(Node):
         x, y, z = xyz
         return abs(x-BIN[0]) < .081 and abs(y-BIN[1]) < .081 and abs(z-.46) < .005
 
-    def release(self):
+    def check_release(self, initial):
         name = 'carried_ball'
-        target = (BIN[0], BIN[1], .50)
-        initial = check(name, target)
-        # A successful CLI exit does not confirm detachment. Check motion.
-        for attempt in range(1, 4):
-            cli('gz', 'topic', '-t', '/basket/release', '-m', 'gz.msgs.Empty',
-                '-p', 'unused: true')
-            self.pause(.4)
+        xyz = pose(name)
+        # A 4 cm free fall takes ~90 ms. The hand has already been opening
+        # for much longer. Only recover a ball stuck at the release point.
+        if math.dist(xyz, initial) <= .002:
+            self.pause(.12)
             xyz = pose(name)
-            self.get_logger().info(f'释放第 {attempt} 次，球心 {xyz}')
-            if math.dist(xyz, initial) > .002:
-                break
-        else:
-            # Only recover a stationary ball at the wrist. Never relocate a miss.
-            xyz = check(name, target)
-            if math.dist(xyz, initial) <= .002:
+            if math.dist(xyz, initial) <= .002 and math.dist(xyz, (.46, .16, .50)) < .008:
                 self.get_logger().warning(
-                    f'红球在释放点悬停，按实测位置 {xyz} 重建自由球，等待重力落球')
+                    f'红球仍悬停，解除确认={self.detached}，在实测位置 {xyz} 重建自由球')
                 self.remove_ball(name)
                 name = 'red_ball'
                 spawn(name, 'basket/ball.sdf', xyz, falling=True)
